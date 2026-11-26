@@ -35,7 +35,7 @@ class EmployeeAuthController extends Controller
 
         // Counted per mobile (not per IP) so rotating IPs can't farm fresh codes.
         if (RateLimiter::increment($requestKey, self::OTP_REQUEST_WINDOW_SECONDS) > self::MAX_OTP_REQUESTS_PER_MOBILE) {
-            return ApiResponse::error('Too many code requests. Please try again later.', [
+            return ApiResponse::error(__('Too many code requests. Please try again later.'), [
                 'retry_after' => RateLimiter::availableIn($requestKey),
             ], 429);
         }
@@ -45,18 +45,18 @@ class EmployeeAuthController extends Controller
             ->get();
 
         if ($employees->isEmpty()) {
-            return ApiResponse::error('Employee not found.', null, 404);
+            return ApiResponse::error(__('Employee not found.'), null, 404);
         }
 
         $activeEmployees = $employees->where('status', EmployeeStatus::Active);
 
         if ($activeEmployees->isEmpty()) {
-            return ApiResponse::error(self::INACTIVE_MESSAGE, null, 403);
+            return ApiResponse::error(__(self::INACTIVE_MESSAGE), null, 403);
         }
 
         // Same number active in two companies: picking one would log into the wrong company.
         if ($activeEmployees->count() > 1) {
-            return ApiResponse::error('This number is registered with more than one company. Please contact your administrator.', null, 409);
+            return ApiResponse::error(__('This number is registered with more than one company. Please contact your administrator.'), null, 409);
         }
 
         $employee = $activeEmployees->first();
@@ -76,7 +76,7 @@ class EmployeeAuthController extends Controller
             return $failure;
         }
 
-        return ApiResponse::success('OTP sent successfully.', [
+        return ApiResponse::success(__('OTP sent successfully.'), [
             'verification_token' => $verificationToken,
         ]);
     }
@@ -92,7 +92,7 @@ class EmployeeAuthController extends Controller
         }
 
         if (! $employee->email) {
-            return ApiResponse::error('No email is registered for this account. Please contact your administrator.', null, 422);
+            return ApiResponse::error(__('No email is registered for this account. Please contact your administrator.'), null, 422);
         }
 
         Mail::to($employee->email)->send(new EmployeeOtpMail($employee, $code));
@@ -106,18 +106,18 @@ class EmployeeAuthController extends Controller
         $session = Cache::get($sessionKey);
 
         if (! $session) {
-            return ApiResponse::error('Invalid or expired OTP session.', null, 422);
+            return ApiResponse::error(__('Invalid or expired OTP session.'), null, 422);
         }
 
         // Atomic increment: concurrent guesses each get a unique count.
         if (RateLimiter::increment("otp-verify:{$request->verification_token}", self::OTP_TTL_SECONDS) > self::MAX_VERIFY_ATTEMPTS) {
             Cache::forget($sessionKey);
 
-            return ApiResponse::error('Too many invalid attempts. Please request a new code.', null, 429);
+            return ApiResponse::error(__('Too many invalid attempts. Please request a new code.'), null, 429);
         }
 
         if (! hash_equals($session['code'], $request->otp)) {
-            return ApiResponse::error('Invalid OTP code.', null, 422);
+            return ApiResponse::error(__('Invalid OTP code.'), null, 422);
         }
 
         // OTP is valid — consume the session immediately
@@ -127,7 +127,7 @@ class EmployeeAuthController extends Controller
 
         // Status may have changed during the 5-minute OTP window.
         if ($employee->status !== EmployeeStatus::Active) {
-            return ApiResponse::error(self::INACTIVE_MESSAGE, null, 403);
+            return ApiResponse::error(__(self::INACTIVE_MESSAGE), null, 403);
         }
 
         $device = $request->device;
@@ -144,7 +144,7 @@ class EmployeeAuthController extends Controller
             ]);
         } elseif ($employee->device_fingerprint !== $fingerprint) {
             return ApiResponse::error(
-                'This account is registered to another device. Please request a device change.',
+                __('This account is registered to another device. Please request a device change.'),
                 null,
                 403
             );
@@ -154,7 +154,7 @@ class EmployeeAuthController extends Controller
         $employee->tokens()->delete();
         $token = $employee->createToken($deviceLabel)->plainTextToken;
 
-        return ApiResponse::success('Login successful.', [
+        return ApiResponse::success(__('Login successful.'), [
             'token' => $token,
             'token_type' => 'Bearer',
         ]);

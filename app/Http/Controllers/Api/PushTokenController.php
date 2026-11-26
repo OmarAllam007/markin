@@ -30,6 +30,6 @@ class PushTokenController extends Controller
             'push_token_updated_at' => now(),
         ]);
 
-        return ApiResponse::success('Push token saved.');
+        return ApiResponse::success(__('Push token saved.'));
     }
 }

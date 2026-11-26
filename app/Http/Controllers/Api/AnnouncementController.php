@@ -34,7 +34,7 @@ class AnnouncementController extends Controller
                 'is_read' => (bool) $a->is_read,
             ]);
 
-        return ApiResponse::success('Announcements retrieved.', $announcements);
+        return ApiResponse::success(__('Announcements retrieved.'), $announcements);
     }
 
     public function markRead(Request $request, Announcement $announcement): JsonResponse
@@ -43,7 +43,7 @@ class AnnouncementController extends Controller
         $employee = $request->user();
 
         if (! Announcement::visibleTo($employee)->where('id', $announcement->id)->exists()) {
-            return ApiResponse::error('Announcement not found.', null, 404);
+            return ApiResponse::error(__('Announcement not found.'), null, 404);
         }
 
         AnnouncementRead::firstOrCreate([
@@ -51,7 +51,7 @@ class AnnouncementController extends Controller
             'employee_id' => $employee->id,
         ]);
 
-        return ApiResponse::success('Announcement marked as read.');
+        return ApiResponse::success(__('Announcement marked as read.'));
     }
 
     public function markAllRead(Request $request): JsonResponse
@@ -71,6 +71,6 @@ class AnnouncementController extends Controller
 
         AnnouncementRead::insert($rows);
 
-        return ApiResponse::success('All announcements marked as read.');
+        return ApiResponse::success(__('All announcements marked as read.'));
     }
 }

@@ -40,7 +40,7 @@ class AttendancePunchController extends Controller
             ]);
         }
 
-        return ApiResponse::success('Punch recorded.', [
+        return ApiResponse::success(__('Punch recorded.'), [
             'punch_id' => $punch->id,
             'type' => $punch->type->value,
             'punched_at' => $punch->punched_at->toIso8601String(),

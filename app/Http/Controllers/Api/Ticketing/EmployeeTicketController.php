@@ -43,7 +43,7 @@ class EmployeeTicketController extends Controller
             'created_at' => $t->created_at->toIso8601String(),
         ]);
 
-        return ApiResponse::success('Tickets retrieved.', ['tickets' => $tickets]);
+        return ApiResponse::success(__('Tickets retrieved.'), ['tickets' => $tickets]);
     }
 
     public function show(Request $request, Ticket $ticket, TicketService $tickets): JsonResponse
@@ -77,7 +77,7 @@ class EmployeeTicketController extends Controller
                 ->values()
             : [];
 
-        return ApiResponse::success('Ticket retrieved.', [
+        return ApiResponse::success(__('Ticket retrieved.'), [
             'id' => $ticket->id,
             'is_requester' => $isRequester,
             'requester_name' => $ticket->employee?->english_name,
@@ -139,7 +139,7 @@ class EmployeeTicketController extends Controller
         $employee = $request->user();
         abort_unless($ticket->employee_id === $employee->id && $ticket->tenant_id === $employee->tenant_id, 404);
 
-        return ApiResponse::success('Reply options retrieved.', [
+        return ApiResponse::success(__('Reply options retrieved.'), [
             'statuses' => TicketMessageService::statusesFor($ticket->tenant_id, true)->map->only(['id', 'name', 'name_translations', 'type', 'color']),
             // Names only: the app doesn't need colleagues' addresses.
             'cc' => Employee::where('tenant_id', $ticket->tenant_id)
@@ -159,7 +159,7 @@ class EmployeeTicketController extends Controller
         $data = $request->validate(TicketMessageService::rules($ticket, true));
         $message = $messages->post($ticket, $employee, true, $data, $request->file('attachments', []));
 
-        return ApiResponse::success('Message sent.', ['id' => $message->id], 201);
+        return ApiResponse::success(__('Message sent.'), ['id' => $message->id], 201);
     }
 
     public function store(StoreEmployeeTicketRequest $request, TicketService $tickets): JsonResponse
@@ -175,7 +175,7 @@ class EmployeeTicketController extends Controller
         );
         $ticket->load('technician:id,name');
 
-        return ApiResponse::success('Your request has been submitted.', [
+        return ApiResponse::success(__('Your request has been submitted.'), [
             'id' => $ticket->id,
             'status' => $ticket->status->value,
             'technician' => $ticket->technician?->name,

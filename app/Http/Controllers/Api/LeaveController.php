@@ -44,7 +44,7 @@ class LeaveController extends Controller
             ->paginate(20)
             ->withQueryString();
 
-        return ApiResponse::success('Leaves retrieved.', [
+        return ApiResponse::success(__('Leaves retrieved.'), [
             'year' => $year,
             'balances' => $balances,
             'requests' => $requests,
@@ -63,23 +63,23 @@ class LeaveController extends Controller
             ->find($data['leave_type_id']);
 
         if (! $type) {
-            return ApiResponse::error('Leave type not found.', ['leave_type_id' => ['Leave type not found.']], 422);
+            return ApiResponse::error(__('Leave type not found.'), ['leave_type_id' => [__('Leave type not found.')]], 422);
         }
 
         $start = CarbonImmutable::parse($data['start_date']);
         $end = CarbonImmutable::parse($data['end_date']);
 
         if ($this->leaveService->overlaps($employee, $start, $end)) {
-            return ApiResponse::error('You already have a leave request covering these dates.', [
-                'start_date' => ['You already have a leave request covering these dates.'],
+            return ApiResponse::error(__('You already have a leave request covering these dates.'), [
+                'start_date' => [__('You already have a leave request covering these dates.')],
             ], 422);
         }
 
         $days = count($this->leaveService->workingDays($employee, $start, $end));
 
         if ($days === 0) {
-            return ApiResponse::error('These dates are all weekends or holidays.', [
-                'start_date' => ['These dates are all weekends or holidays.'],
+            return ApiResponse::error(__('These dates are all weekends or holidays.'), [
+                'start_date' => [__('These dates are all weekends or holidays.')],
             ], 422);
         }
 
@@ -102,7 +102,7 @@ class LeaveController extends Controller
             'status' => LeaveRequestStatus::Pending,
         ]);
 
-        return ApiResponse::success('Leave request submitted.', [
+        return ApiResponse::success(__('Leave request submitted.'), [
             'id' => $leaveRequest->id,
             'days' => $days,
             'status' => $leaveRequest->status->value,

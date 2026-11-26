@@ -218,7 +218,7 @@ class AttendancePunchService
             return [
                 'is_within_location' => true,
                 'location_name' => $employee->location->name ?? 'N/A',
-                'message' => 'Remote check-in is enabled for your account.',
+                'message' => __('Remote check-in is enabled for your account.'),
             ];
         }
 
@@ -231,14 +231,14 @@ class AttendancePunchService
                 return [
                     'is_within_location' => true,
                     'location_name' => $match->name,
-                    'message' => "You are within {$match->name}.",
+                    'message' => __('You are within :location.', ['location' => $match->name]),
                 ];
             }
 
             return [
                 'is_within_location' => false,
                 'location_name' => null,
-                'message' => 'You are not within any company location.',
+                'message' => __('You are not within any company location.'),
             ];
         }
 
@@ -248,7 +248,7 @@ class AttendancePunchService
             return [
                 'is_within_location' => false,
                 'location_name' => null,
-                'message' => 'No location is assigned to your account.',
+                'message' => __('No location is assigned to your account.'),
             ];
         }
 
@@ -256,14 +256,14 @@ class AttendancePunchService
             return [
                 'is_within_location' => true,
                 'location_name' => $location->name,
-                'message' => "You are within {$location->name}.",
+                'message' => __('You are within :location.', ['location' => $location->name]),
             ];
         }
 
         return [
             'is_within_location' => false,
             'location_name' => $location->name,
-            'message' => 'You are not within the registered location.',
+            'message' => __('You are not within the registered location.'),
         ];
     }
 
@@ -281,19 +281,19 @@ class AttendancePunchService
 
         if ($integrity->isMocked && config('attendance.reject_mocked_location')) {
             throw ValidationException::withMessages([
-                'location' => ['Your location is being faked by another app. Turn off any mock-location app and try again.'],
+                'location' => [__('Your location is being faked by another app. Turn off any mock-location app and try again.')],
             ]);
         }
 
         if ($integrity->isRooted && config('attendance.reject_rooted_devices')) {
             throw ValidationException::withMessages([
-                'location' => ['Punching from a rooted or jailbroken device is not allowed.'],
+                'location' => [__('Punching from a rooted or jailbroken device is not allowed.')],
             ]);
         }
 
         if ($integrity->isEmulator && config('attendance.reject_emulators')) {
             throw ValidationException::withMessages([
-                'location' => ['Punching from an emulator is not allowed.'],
+                'location' => [__('Punching from an emulator is not allowed.')],
             ]);
         }
 
@@ -301,10 +301,9 @@ class AttendancePunchService
 
         if ($limit > 0 && $integrity->gpsAccuracy !== null && $integrity->gpsAccuracy > $limit) {
             throw ValidationException::withMessages([
-                'location' => [sprintf(
-                    'GPS signal is too weak (±%dm). Move to an open area and try again.',
-                    (int) round($integrity->gpsAccuracy)
-                )],
+                'location' => [__('GPS signal is too weak (±:accuracym). Move to an open area and try again.', [
+                    'accuracy' => (int) round($integrity->gpsAccuracy),
+                ])],
             ]);
         }
     }
@@ -320,7 +319,7 @@ class AttendancePunchService
 
         if ($latitude === null || $longitude === null) {
             throw ValidationException::withMessages([
-                'location' => ['Location is required to punch in/out.'],
+                'location' => [__('Location is required to punch in/out.')],
             ]);
         }
 
@@ -331,7 +330,7 @@ class AttendancePunchService
 
             if (! $withinAny) {
                 throw ValidationException::withMessages([
-                    'location' => ['You are not within any company location.'],
+                    'location' => [__('You are not within any company location.')],
                 ]);
             }
 
@@ -342,13 +341,13 @@ class AttendancePunchService
 
         if (! $location) {
             throw ValidationException::withMessages([
-                'location' => ['No location is assigned to your account.'],
+                'location' => [__('No location is assigned to your account.')],
             ]);
         }
 
         if (! $this->isWithinBounds($latitude, $longitude, $location->coordinates)) {
             throw ValidationException::withMessages([
-                'location' => ['You are not within your assigned location.'],
+                'location' => [__('You are not within your assigned location.')],
             ]);
         }
     }
@@ -491,7 +490,7 @@ class AttendancePunchService
             // Cannot check in while already checked in
             if ($lastType === PunchType::CheckIn) {
                 throw ValidationException::withMessages([
-                    'type' => ['You are already checked in.'],
+                    'type' => [__('You are already checked in.')],
                 ]);
             }
 
@@ -503,7 +502,7 @@ class AttendancePunchService
 
             if ($hasCompletedSession && $shift && ! $shift->allow_multiple_sessions) {
                 throw ValidationException::withMessages([
-                    'type' => ['Your attendance for today is already complete.'],
+                    'type' => [__('Your attendance for today is already complete.')],
                 ]);
             }
         }
@@ -511,7 +510,7 @@ class AttendancePunchService
         if ($type === PunchType::CheckOut) {
             if (! $lastType) {
                 throw ValidationException::withMessages([
-                    'type' => ['You must check in before checking out.'],
+                    'type' => [__('You must check in before checking out.')],
                 ]);
             }
 
@@ -521,12 +520,12 @@ class AttendancePunchService
 
                 if (! $allowsMultiple) {
                     throw ValidationException::withMessages([
-                        'type' => ['Your attendance for today is already complete.'],
+                        'type' => [__('Your attendance for today is already complete.')],
                     ]);
                 }
 
                 throw ValidationException::withMessages([
-                    'type' => ['You must check in before checking out.'],
+                    'type' => [__('You must check in before checking out.')],
                 ]);
             }
         }
@@ -557,7 +556,9 @@ class AttendancePunchService
         if ($localNow->lt($earliest)) {
             throw ValidationException::withMessages([
                 'type' => [
-                    'Check-in is not allowed before '.$earliest->format('h:i A').'. Your shift starts at '.$earliest->format('h:i A').'.',
+                    __('Check-in is not allowed before :time. Your shift starts at :time.', [
+                        'time' => $earliest->locale(app()->getLocale())->translatedFormat('h:i A'),
+                    ]),
                 ],
             ]);
         }
@@ -606,7 +607,7 @@ class AttendancePunchService
 
             if (! $confirmed) {
                 throw new EarlyCheckoutWarningException(
-                    'You are leaving '.$this->formatDuration($minutesEarly).' early. Please confirm with a reason.',
+                    __('You are leaving :duration early. Please confirm with a reason.', ['duration' => $this->formatDuration($minutesEarly)]),
                     $minutesEarly,
                 );
             }
@@ -648,15 +649,18 @@ class AttendancePunchService
 
     private function formatDuration(int $minutes): string
     {
+        // Arabic has dual and few/many plural forms; lang/ar.json carries the ranges.
         if ($minutes < 60) {
-            return "{$minutes} minutes";
+            return trans_choice(':count minute|:count minutes', $minutes);
         }
 
         $hours = intdiv($minutes, 60);
         $remaining = $minutes % 60;
-        $hourLabel = $hours === 1 ? '1 hour' : "{$hours} hours";
+        $hourLabel = trans_choice(':count hour|:count hours', $hours);
 
-        return $remaining === 0 ? $hourLabel : "{$hourLabel} and {$remaining} minutes";
+        return $remaining === 0
+            ? $hourLabel
+            : __(':hours and :minutes', ['hours' => $hourLabel, 'minutes' => trans_choice(':count minute|:count minutes', $remaining)]);
     }
 
     private function recomputeTotals(Attendance $attendance, string $timezone, ?Employee $employee = null): void
@@ -715,8 +719,12 @@ class AttendancePunchService
             'tenant_id' => $employee->tenant_id,
             'employee_id' => $employee->id,
             'type' => NotificationType::LateCheckIn,
-            'title' => 'Late Check-in',
-            'body' => 'You checked in '.$this->formatDuration($lateMinutes).' late on '.$attendance->attendance_date->format('M d, Y').'.',
+            // Stored text, so it is written in the language the employee is using now.
+            'title' => __('Late Check-in'),
+            'body' => __('You checked in :duration late on :date.', [
+                'duration' => $this->formatDuration($lateMinutes),
+                'date' => $attendance->attendance_date->locale(app()->getLocale())->translatedFormat('M d, Y'),
+            ]),
             'data' => [
                 'attendance_id' => $attendance->id,
                 'minutes_late' => $lateMinutes,
@@ -746,8 +754,12 @@ class AttendancePunchService
             'tenant_id' => $employee->tenant_id,
             'employee_id' => $employee->id,
             'type' => NotificationType::EarlyCheckOut,
-            'title' => 'Early Check-out',
-            'body' => 'You left '.$this->formatDuration($minutesEarly).' early on '.$attendance->attendance_date->format('M d, Y').'. Reason: '.$reason,
+            'title' => __('Early Check-out'),
+            'body' => __('You left :duration early on :date. Reason: :reason', [
+                'duration' => $this->formatDuration($minutesEarly),
+                'date' => $attendance->attendance_date->locale(app()->getLocale())->translatedFormat('M d, Y'),
+                'reason' => $reason,
+            ]),
             'data' => [
                 'attendance_id' => $attendance->id,
                 'minutes_early' => $minutesEarly,

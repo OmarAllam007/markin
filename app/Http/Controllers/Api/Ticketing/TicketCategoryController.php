@@ -45,7 +45,7 @@ class TicketCategoryController extends Controller
                 ])->values(),
             ]);
 
-        return ApiResponse::success('Categories retrieved.', ['categories' => $categories]);
+        return ApiResponse::success(__('Categories retrieved.'), ['categories' => $categories]);
     }
 
     public function show(Request $request, TicketCategory $category): JsonResponse
@@ -54,7 +54,7 @@ class TicketCategoryController extends Controller
         $employee = $request->user();
 
         if ($category->tenant_id !== $employee->tenant_id) {
-            return ApiResponse::error('Not found.', null, 404);
+            return ApiResponse::error(__('Not found.'), null, 404);
         }
 
         $subcategories = $category->subcategories()
@@ -62,7 +62,7 @@ class TicketCategoryController extends Controller
             ->get(['id', 'name', 'name_translations', 'description']);
 
         if ($subcategories->isNotEmpty()) {
-            return ApiResponse::success('Subcategories retrieved.', [
+            return ApiResponse::success(__('Subcategories retrieved.'), [
                 'type' => 'subcategories',
                 'subcategories' => $subcategories->map(fn ($s) => [
                     'id' => $s->id,
@@ -73,7 +73,7 @@ class TicketCategoryController extends Controller
             ]);
         }
 
-        return ApiResponse::success('Form fields retrieved.', array_merge(
+        return ApiResponse::success(__('Form fields retrieved.'), array_merge(
             ['type' => 'form'],
             $this->buildFormPayload($category, $employee->tenant_id),
         ));

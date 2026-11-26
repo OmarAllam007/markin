@@ -6,6 +6,7 @@ use App\Http\Middleware\EnsureApiEmployeeTenantHasModule;
 use App\Http\Middleware\EnsureTenantHasModule;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\ResolveTenant;
+use App\Http\Middleware\SetApiLocale;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -37,6 +38,9 @@ return Application::configure(basePath: dirname(__DIR__))
             AddLinkHeadersForPreloadedAssets::class,
             ResolveTenant::class,
         ]);
+        $middleware->api(prepend: [
+            SetApiLocale::class,
+        ]);
         $middleware->alias([
             'tenant.module' => EnsureTenantHasModule::class,
             'api.employee.module' => EnsureApiEmployeeTenantHasModule::class,
@@ -58,7 +62,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (ValidationException $e, $request) {
             if ($request->expectsJson()) {
                 return ApiResponse::error(
-                    'Validation errors',
+                    __('Validation errors'),
                     $e->errors(),
                     422
                 );
@@ -77,7 +81,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
                 return response()->json([
                     'status' => false,
-                    'message' => 'Something went wrong. Please try again later.',
+                    'message' => __('Something went wrong. Please try again later.'),
                     'data' => null,
                     'errors' => null,
                 ], 500);

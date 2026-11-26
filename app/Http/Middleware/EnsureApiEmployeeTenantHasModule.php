@@ -20,7 +20,7 @@ class EnsureApiEmployeeTenantHasModule
         $employee = $request->user();
 
         if (! $employee || ! $employee->tenant->hasModule(AppModule::from($module))) {
-            return ApiResponse::error('This module is not available for your account.', null, 403);
+            return ApiResponse::error(__('This module is not available for your account.'), null, 403);
         }
 
         return $next($request);

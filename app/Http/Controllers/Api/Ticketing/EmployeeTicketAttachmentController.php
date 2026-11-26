@@ -49,7 +49,7 @@ class EmployeeTicketAttachmentController extends Controller
             absolute: false,
         );
 
-        return ApiResponse::success('Attachment link created.', ['path' => $path]);
+        return ApiResponse::success(__('Attachment link created.'), ['path' => $path]);
     }
 
     /** Inline, so the browser previews PDFs and images and downloads the rest. */

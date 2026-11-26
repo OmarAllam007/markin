@@ -25,7 +25,7 @@ class EmployeeNotificationController extends Controller
             ->paginate(20)
             ->withQueryString();
 
-        return ApiResponse::success('Notifications retrieved.', [
+        return ApiResponse::success(__('Notifications retrieved.'), [
             'unread_count' => $unreadCount,
             'notifications' => $notifications,
         ]);
@@ -37,12 +37,12 @@ class EmployeeNotificationController extends Controller
         $employee = $request->user();
 
         if ((int) $notification->employee_id !== $employee->id) {
-            return ApiResponse::error('Notification not found.', null, 404);
+            return ApiResponse::error(__('Notification not found.'), null, 404);
         }
 
         $notification->markAsRead();
 
-        return ApiResponse::success('Notification marked as read.');
+        return ApiResponse::success(__('Notification marked as read.'));
     }
 
     public function markAllRead(Request $request): JsonResponse
@@ -54,6 +54,6 @@ class EmployeeNotificationController extends Controller
             ->unread()
             ->update(['read_at' => now()]);
 
-        return ApiResponse::success('All notifications marked as read.');
+        return ApiResponse::success(__('All notifications marked as read.'));
     }
 }

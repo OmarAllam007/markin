@@ -42,7 +42,7 @@ class EmployeeMeController extends Controller
             && $sessionShift !== null
             && ! $sessionShift->allow_multiple_sessions;
 
-        return ApiResponse::success('Employee profile retrieved.', [
+        return ApiResponse::success(__('Employee profile retrieved.'), [
             'enabled_modules' => $employee->tenant
                 ->modules
                 ->where('is_enabled', true)

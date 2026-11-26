@@ -17,10 +17,10 @@ class TicketCategoryFormController extends Controller
         $employee = $request->user();
 
         if ($category->tenant_id !== $employee->tenant_id) {
-            return ApiResponse::error('Not found.', null, 404);
+            return ApiResponse::error(__('Not found.'), null, 404);
         }
 
-        return ApiResponse::success('Form fields retrieved.', TicketCategoryController::buildFormPayload(
+        return ApiResponse::success(__('Form fields retrieved.'), TicketCategoryController::buildFormPayload(
             $category,
             $employee->tenant_id,
             $request->integer('subcategory_id') ?: null,

@@ -32,11 +32,11 @@ class EmployeeTicketApprovalController extends Controller
             $current = TicketApproval::query()->lockForUpdate()->findOrFail($approval->id);
             abort_unless($current->action === TicketApprovalAction::Pending
                 && $current->notified_at !== null
-                && $current->ticket->status->value === 'in_review', 409, 'This approval is no longer open.');
+                && $current->ticket->status->value === 'in_review', 409, __('This approval is no longer open.'));
 
             $approvals->respond($current, $data['decision'] === 'approve', $data['comments'] ?? null);
         });
 
-        return ApiResponse::success('Your decision was recorded.');
+        return ApiResponse::success(__('Your decision was recorded.'));
     }
 }

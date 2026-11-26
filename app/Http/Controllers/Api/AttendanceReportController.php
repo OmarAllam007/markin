@@ -33,7 +33,7 @@ class AttendanceReportController extends Controller
             ->paginate(31)
             ->withQueryString();
 
-        return ApiResponse::success('Attendance report retrieved.', [
+        return ApiResponse::success(__('Attendance report retrieved.'), [
             'summary' => $this->summary($employee, $from, $to),
             'records' => $attendances,
         ]);
@@ -74,7 +74,7 @@ class AttendanceReportController extends Controller
                 $missingRecords[] = [
                     'date' => $dateString,
                     'type' => 'absent',
-                    'message' => 'No attendance recorded.',
+                    'message' => __('No attendance recorded.'),
                 ];
 
                 continue;
@@ -86,13 +86,13 @@ class AttendanceReportController extends Controller
                 $missingRecords[] = [
                     'date' => $dateString,
                     'type' => 'missing_checkout',
-                    'message' => 'Checked in but never checked out.',
+                    'message' => __('Checked in but never checked out.'),
                     'check_in_time' => $record->check_in_time,
                 ];
             }
         }
 
-        return ApiResponse::success('Missing attendance report retrieved.', [
+        return ApiResponse::success(__('Missing attendance report retrieved.'), [
             'from' => $from->toDateString(),
             'to' => $to->toDateString(),
             'total_missing' => count($missingRecords),

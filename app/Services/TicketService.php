@@ -245,13 +245,13 @@ class TicketService
             ->find($rule?->group_id ?? $config['group_id']);
 
         if (! $group) {
-            throw ValidationException::withMessages(['category_id' => 'No technician group is configured for this service. Ask an admin to set one in the service catalog.']);
+            throw ValidationException::withMessages(['category_id' => __('No technician group is configured for this service. Ask an admin to set one in the service catalog.')]);
         }
 
         $technicianId = $this->pickTechnician($group, $rule ? $rule->technician_id : $config['technician_id']);
 
         if (! $technicianId) {
-            throw ValidationException::withMessages(['category_id' => "The technician group \"{$group->name}\" has no members."]);
+            throw ValidationException::withMessages(['category_id' => __('The technician group ":group" has no members.', ['group' => $group->name])]);
         }
 
         $sla = $config['sla_id']
