@@ -2,11 +2,11 @@
 /**
  * Updates recalculate metrics server-side on save; never derive minutes in this component.
  */
+import { Head, Link, useForm } from '@inertiajs/vue3';
 import {
     update as attendancesUpdate,
     show as attendancesShow,
 } from '@/routes/attendances';
-import { Head, Link, useForm } from '@inertiajs/vue3';
 
 type IdName = { id: number; name: string };
 
@@ -66,7 +66,7 @@ const form = useForm({
     gps_accuracy: props.attendance.gps_accuracy ?? '',
     address: props.attendance.address ?? '',
     device_id: props.attendance.device_id ?? '',
-        is_holiday: props.attendance.is_holiday,
+    is_holiday: props.attendance.is_holiday,
     is_manual_edit: props.attendance.is_manual_edit,
     edit_reason: props.attendance.edit_reason ?? '',
 });
@@ -95,15 +95,19 @@ function onFile(e: Event) {
         <div class="mb-5">
             <Link
                 :href="attendancesShow.url({ attendance: attendance.id })"
-                class="text-gray-600 text-hover-primary"
+                class="text-hover-primary text-gray-600"
             >
                 <i class="ki-outline ki-left fs-3"></i> Back to record
             </Link>
         </div>
         <div class="card">
             <div class="card-header border-0">
-                <h2 class="fw-bold">Edit attendance · {{ attendance.employee.english_name }}</h2>
-                <div class="fs-7 text-muted">{{ attendance.attendance_date }}</div>
+                <h2 class="fw-bold">
+                    Edit attendance · {{ attendance.employee.english_name }}
+                </h2>
+                <div class="fs-7 text-muted">
+                    {{ attendance.attendance_date }}
+                </div>
             </div>
             <div class="card-body">
                 <form @submit.prevent="submit">
@@ -157,7 +161,9 @@ function onFile(e: Event) {
                                 required
                             >
                                 <option
-                                    v-for="(label, key) in enumLabels.attendance_source"
+                                    v-for="(
+                                        label, key
+                                    ) in enumLabels.attendance_source"
                                     :key="key"
                                     :value="key"
                                 >
@@ -231,7 +237,9 @@ function onFile(e: Event) {
                             />
                         </div>
                         <div class="col-md-6">
-                            <div class="form-check form-check-custom form-check-solid mt-3">
+                            <div
+                                class="form-check form-check-custom form-check-solid mt-3"
+                            >
                                 <input
                                     id="is_holiday"
                                     v-model="form.is_holiday"
@@ -247,7 +255,9 @@ function onFile(e: Event) {
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="form-check form-check-custom form-check-solid mt-3">
+                            <div
+                                class="form-check form-check-custom form-check-solid mt-3"
+                            >
                                 <input
                                     id="is_manual_edit"
                                     v-model="form.is_manual_edit"
@@ -278,7 +288,7 @@ function onFile(e: Event) {
                             </div>
                         </div>
                     </div>
-                    <div class="d-flex gap-3 mt-10">
+                    <div class="d-flex mt-10 gap-3">
                         <button
                             type="submit"
                             class="btn btn-primary"
@@ -287,7 +297,11 @@ function onFile(e: Event) {
                             Save changes
                         </button>
                         <Link
-                            :href="attendancesShow.url({ attendance: attendance.id })"
+                            :href="
+                                attendancesShow.url({
+                                    attendance: attendance.id,
+                                })
+                            "
                             class="btn btn-light"
                         >
                             Cancel

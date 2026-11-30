@@ -3,11 +3,20 @@
  * Manual attendance entry: metrics are computed exclusively on the server after validation.
  * Keep this form thin—business rules belong in AttendanceCalculatorService / ValidationService.
  */
-import { store as attendancesStore, index as attendancesIndex } from '@/routes/attendances';
 import { Head, Link, useForm } from '@inertiajs/vue3';
+import {
+    store as attendancesStore,
+    index as attendancesIndex,
+} from '@/routes/attendances';
 
 type IdName = { id: number; name: string };
-type EmployeeOpt = { id: number; english_name: string; arabic_name: string; employee_number: string | null; work_shift_id: number | null };
+type EmployeeOpt = {
+    id: number;
+    english_name: string;
+    arabic_name: string;
+    employee_number: string | null;
+    work_shift_id: number | null;
+};
 
 defineProps<{
     employees: EmployeeOpt[];
@@ -67,7 +76,7 @@ function onFile(e: Event) {
         <div class="mb-5">
             <Link
                 :href="attendancesIndex.url()"
-                class="text-gray-600 text-hover-primary"
+                class="text-hover-primary text-gray-600"
             >
                 <i class="ki-outline ki-left fs-3"></i> Back to attendance
             </Link>
@@ -93,7 +102,11 @@ function onFile(e: Event) {
                                     :value="e.id"
                                 >
                                     {{ e.english_name }}
-                                    {{ e.employee_number ? `(${e.employee_number})` : '' }}
+                                    {{
+                                        e.employee_number
+                                            ? `(${e.employee_number})`
+                                            : ''
+                                    }}
                                 </option>
                             </select>
                             <div
@@ -191,7 +204,9 @@ function onFile(e: Event) {
                                 required
                             >
                                 <option
-                                    v-for="(label, key) in enumLabels.attendance_source"
+                                    v-for="(
+                                        label, key
+                                    ) in enumLabels.attendance_source"
                                     :key="key"
                                     :value="key"
                                 >
@@ -277,7 +292,9 @@ function onFile(e: Event) {
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="form-check form-check-custom form-check-solid mt-3">
+                            <div
+                                class="form-check form-check-custom form-check-solid mt-3"
+                            >
                                 <input
                                     id="is_holiday"
                                     v-model="form.is_holiday"
@@ -293,7 +310,7 @@ function onFile(e: Event) {
                             </div>
                         </div>
                     </div>
-                    <div class="d-flex gap-3 mt-10">
+                    <div class="d-flex mt-10 gap-3">
                         <button
                             type="submit"
                             class="btn btn-primary"

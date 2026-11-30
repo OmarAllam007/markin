@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Head, Link, router } from '@inertiajs/vue3';
 import {
     approve as attendancesApprove,
     lock as attendancesLock,
@@ -6,7 +7,6 @@ import {
     edit as attendancesEdit,
     destroy as attendancesDestroy,
 } from '@/routes/attendances';
-import { Head, Link, router } from '@inertiajs/vue3';
 
 type UserLite = { id: number; name: string } | null;
 
@@ -120,6 +120,7 @@ function remove(): void {
     if (!window.confirm('Delete this attendance record?')) {
         return;
     }
+
     router.delete(attendancesDestroy.url({ attendance: props.attendance.id }));
 }
 </script>
@@ -296,9 +297,7 @@ function remove(): void {
                                     <tr>
                                         <td class="text-gray-600">Late</td>
                                         <td>
-                                            {{
-                                                attendance.total_late_minutes
-                                            }}
+                                            {{ attendance.total_late_minutes }}
                                             min
                                         </td>
                                     </tr>
@@ -316,9 +315,7 @@ function remove(): void {
                                     <tr>
                                         <td class="text-gray-600">Overtime</td>
                                         <td>
-                                            {{
-                                                attendance.overtime_minutes
-                                            }}
+                                            {{ attendance.overtime_minutes }}
                                             min
                                         </td>
                                     </tr>
