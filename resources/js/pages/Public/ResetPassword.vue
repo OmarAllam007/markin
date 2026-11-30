@@ -20,11 +20,11 @@ const submit = () => form.post(resetPassword.url(), { onFinish: () => form.reset
 
     <main class="login-page">
         <header class="page-header">
-            <div class="brand" aria-label="Markin">
+            <div class="brand" aria-label="Moyeen">
                 <span class="brand-symbol" aria-hidden="true"
                     ><i></i><i></i><i></i
                 ></span>
-                <span>markin</span>
+                <span>moyeen</span>
             </div>
         </header>
 

@@ -27,8 +27,8 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'tenant_id' => $tenant->id,
             'name' => 'Demo Admin',
-            'email' => env('DEMO_EMAIL', 'demo@markin.app'),
-            'password' => env('DEMO_PASSWORD', 'DemoMarkin1!'),
+            'email' => env('DEMO_EMAIL', 'demo@moyeen.app'),
+            'password' => env('DEMO_PASSWORD', 'DemoMoyeen1!'),
         ]);
 
         foreach ([['Annual', 21, true], ['Sick', 30, true], ['Unpaid', null, false]] as [$name, $days, $paid]) {

@@ -300,7 +300,7 @@ function submit() {
                                 <h3>Company identity</h3>
                                 <p>
                                     The details your team will see across
-                                    Markin.
+                                    Moyeen.
                                 </p>
                             </div>
 
@@ -352,7 +352,7 @@ function submit() {
                                         />
                                         <span
                                             class="input-group-text text-muted fs-7"
-                                            >.markin.app</span
+                                            >.moyeen.app</span
                                         >
                                     </div>
                                     <div

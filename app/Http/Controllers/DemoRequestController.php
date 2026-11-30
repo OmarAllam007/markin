@@ -40,7 +40,7 @@ class DemoRequestController extends Controller
                 ."Email: {$data['email']}\n\n"
                 .($data['message'] ?? '');
 
-            dispatch(fn () => Mail::raw($body, fn ($mail) => $mail->to($notify)->subject('Markin — new demo request')));
+            dispatch(fn () => Mail::raw($body, fn ($mail) => $mail->to($notify)->subject('Moyeen — new demo request')));
         }
 
         return back()->with('success', 'Thanks — we will contact you to schedule your demo.');

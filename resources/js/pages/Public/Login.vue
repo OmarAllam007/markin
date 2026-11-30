@@ -18,7 +18,7 @@ const copy = {
         signIn: 'Sign in',
         intro: 'Good work starts with knowing where the day stands.',
         description:
-            'Markin keeps attendance, shifts, and people operations in one place—so your team can spend less time checking and more time moving.',
+            'Moyeen keeps attendance, shifts, and people operations in one place—so your team can spend less time checking and more time moving.',
         attendance: 'Attendance',
         attendanceText: 'A reliable view of every workday.',
         schedules: 'Schedules',
@@ -38,7 +38,7 @@ const copy = {
         signingIn: 'Signing in…',
         submit: 'Sign in',
         forgotPassword: 'Forgot password?',
-        newToMarkin: 'New to Markin?',
+        newToMoyeen: 'New to Moyeen?',
         createWorkspace: 'Book a demo',
         encrypted: 'Protected with encrypted data transfer',
         language: 'Language',
@@ -48,7 +48,7 @@ const copy = {
         signIn: 'تسجيل الدخول',
         intro: 'يبدأ العمل الجيد بمعرفة أين يقف يومك.',
         description:
-            'يجمع ماركن الحضور والمناوبات وعمليات الموظفين في مكان واحد، لتقضي وقتًا أقل في المتابعة ووقتًا أكثر في الإنجاز.',
+            'يجمع مُعين الحضور والمناوبات وعمليات الموظفين في مكان واحد، لتقضي وقتًا أقل في المتابعة ووقتًا أكثر في الإنجاز.',
         attendance: 'الحضور',
         attendanceText: 'رؤية موثوقة لكل يوم عمل.',
         schedules: 'الجداول',
@@ -68,7 +68,7 @@ const copy = {
         signingIn: 'جارٍ تسجيل الدخول…',
         submit: 'تسجيل الدخول',
         forgotPassword: 'نسيت كلمة المرور؟',
-        newToMarkin: 'جديد في ماركن؟',
+        newToMoyeen: 'جديد في مُعين؟',
         createWorkspace: 'احجز ديمو',
         encrypted: 'نقل بيانات مشفّر ومحمي',
         language: 'اللغة',
@@ -97,11 +97,11 @@ const submit = () => form.post(loginStore.url());
 
     <main class="login-page" :dir="currentLanguage === 'ar' ? 'rtl' : 'ltr'">
         <header class="page-header">
-            <div class="brand" aria-label="Markin">
+            <div class="brand" aria-label="Moyeen">
                 <span class="brand-symbol" aria-hidden="true"
                     ><i></i><i></i><i></i
                 ></span>
-                <span>markin</span>
+                <span>moyeen</span>
             </div>
 
             <div class="language-switcher" :aria-label="text.language">
@@ -127,7 +127,7 @@ const submit = () => form.post(loginStore.url());
 
         <div class="page-content">
             <section class="product-intro" aria-labelledby="product-title">
-                <p class="section-index">Markin / 01</p>
+                <p class="section-index">Moyeen / 01</p>
                 <h1 id="product-title">{{ text.intro }}</h1>
                 <p class="intro-copy">{{ text.description }}</p>
 
@@ -270,7 +270,7 @@ const submit = () => form.post(loginStore.url());
                     </form>
 
                     <p class="register-prompt">
-                        {{ text.newToMarkin }}
+                        {{ text.newToMoyeen }}
                         <Link :href="demo.url()">{{
                             text.createWorkspace
                         }}</Link>

@@ -36,7 +36,7 @@ return [
             'url' => env('OTP_SMS_URL'),
             'token' => env('OTP_SMS_TOKEN'),
             'sender' => env('OTP_SMS_SENDER'),
-            'template' => env('OTP_SMS_TEMPLATE', 'Markin login code: :code'),
+            'template' => env('OTP_SMS_TEMPLATE', 'Moyeen login code: :code'),
         ],
     ],
 

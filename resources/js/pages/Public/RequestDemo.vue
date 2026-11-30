@@ -106,7 +106,7 @@ const submit = () => {
                 <div class="text-center mb-8">
                     <h1 class="text-gray-900 fs-2x fw-bolder">Book a demo</h1>
                     <div class="text-gray-600 fs-5 fw-semibold mt-1">
-                        Tell us about your company and we will walk you through Markin
+                        Tell us about your company and we will walk you through Moyeen
                     </div>
                 </div>
 

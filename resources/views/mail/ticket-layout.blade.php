@@ -8,7 +8,7 @@
 <tr><td style="background:#1565c0;height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
 <tr><td style="padding:26px 34px 0;">
 <table role="presentation" cellspacing="0" cellpadding="0" width="100%"><tr>
-<td style="font-size:17px;letter-spacing:-0.5px;font-weight:800;color:#0d47a1;">Mudawim<span style="color:#42a5f5;">.</span></td>
+<td style="font-size:17px;letter-spacing:-0.5px;font-weight:800;color:#0d47a1;">Moyeen<span style="color:#42a5f5;">.</span></td>
 <td align="right" style="font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#78909c;">Service desk</td>
 </tr></table>
 </td></tr>
